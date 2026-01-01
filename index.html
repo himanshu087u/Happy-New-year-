@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2026</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to bottom, #020111, #191970);
+            color: white; text-align: center;
+        }
+
+        .container { padding: 20px; display: flex; flex-direction: column; align-items: center; }
+
+        .sender-name {
+            font-size: 2.5rem; color: #ffcc00;
+            text-shadow: 2px 2px 10px #ff0000;
+            animation: bounce 2s infinite; margin-top: 20px;
+        }
+
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+        .main-gif {
+            max-width: 90%; border-radius: 15px;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.5); margin: 20px 0;
+        }
+
+        .input-box {
+            background: rgba(255, 255, 255, 0.1); padding: 25px;
+            border-radius: 15px; border: 1px solid rgba(255, 255, 255, 0.3);
+            width: 85%; max-width: 400px;
+        }
+
+        input[type="text"] {
+            width: 90%; padding: 12px; border-radius: 8px;
+            border: none; margin-bottom: 15px; font-size: 1rem;
+        }
+
+        .btn-create {
+            background-color: #00c853; color: white; border: none;
+            padding: 12px 25px; font-size: 1.1rem; border-radius: 8px;
+            cursor: pointer; font-weight: bold; width: 100%;
+        }
+
+        /* WhatsApp Button Style */
+        #whatsappBtn {
+            display: none; /* Shuru me chhupa rahega */
+            background-color: #25D366; color: white;
+            text-decoration: none; padding: 15px;
+            border-radius: 10px; font-weight: bold;
+            margin-top: 20px; font-size: 1.2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        i.fa-whatsapp { margin-right: 10px; font-size: 1.5rem; vertical-align: middle; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="displayName" class="sender-name"></div>
+        <div style="font-size: 1.2rem; margin-bottom: 10px;">ki taraf se aapko</div>
+
+        <img src="Newyear2026.gif" alt="Happy New Year" class="main-gif">
+
+        <h2 style="color: #00ffcc;">Happy New Year 2026! 🎆</h2>
+
+        <div class="input-box">
+            <p>Apna naam likhein aur dosto ko bhejein:</p>
+            <input type="text" id="userName" placeholder="Yahan naam likhein...">
+            <button class="btn-create" onclick="generateLink()">Link Banayein</button>
+            
+            <a id="whatsappBtn" href="#">
+                <i class="fab fa-whatsapp"></i> WhatsApp par bhejein
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // URL se naam dikhane ke liye
+        const urlParams = new URLSearchParams(window.location.search);
+        const senderName = urlParams.get('name');
+        if (senderName) {
+            document.getElementById('displayName').innerText = decodeURIComponent(senderName);
+        } else {
+            document.getElementById('displayName').innerText = "Dost";
+        }
+
+        function generateLink() {
+            const nameInput = document.getElementById('userName').value;
+            if (nameInput.trim() === "") {
+                alert("Kripya apna naam bharein!");
+                return;
+            }
+
+            // Naya link banana
+            const baseUrl = window.location.origin + window.location.pathname;
+            const finalLink = baseUrl + "?name=" + encodeURIComponent(nameInput);
+            
+            // WhatsApp message taiyar karna
+            const msg = `Mera special New Year message dekhein: ${finalLink}`;
+            const whatsappUrl = "whatsapp://send?text=" + encodeURIComponent(msg);
+
+            // Button ko update karke dikhana
+            const btn = document.getElementById('whatsappBtn');
+            btn.href = whatsappUrl;
+            btn.style.display = "block";
+            
+            // Input box ko thoda sa scroll karna taaki button dikhe
+            btn.scrollIntoView({behavior: "smooth"});
+        }
+    </script>
+
+</body>
+</html>
+<script>
+  atOptions = {
+    'key' : '3c1d918eb7de31143791bdbcf433cece',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script src="https://www.highperformanceformat.com/3c1d918eb7de31143791bdbcf433cece/invoke.js"></script>
